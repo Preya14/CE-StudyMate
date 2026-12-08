@@ -4,6 +4,8 @@ CE StudyMate is a domain-specific AI study assistant built using Python, Streaml
 
 The application provides an interactive chatbot through both a command-line interface (CLI) and a graphical web interface. It supports conversational context, AI-generated explanations, conversation summarization, token estimation and error handling.
 
+**Live Demo:** [Launch CE StudyMate](https://cestudymate.streamlit.app)
+
 ## Features
 
 - **AI-Powered Learning:** Explains Computer Engineering concepts in simple language.
