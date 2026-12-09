@@ -1,222 +1,128 @@
-# CE StudyMate – AI-Powered Computer Engineering Study Assistant
+# 🎓 CE StudyMate — AI-Powered Computer Engineering Study Assistant
 
-CE StudyMate is a domain-specific AI study assistant built using Python, Streamlit and Google's Gemini API. It is designed to help Computer Engineering students understand technical concepts, practice questions, evaluate answers and prepare for university examinations.
+![Python](https://img.shields.io/badge/Python-3.11-3b719f?style=flat-square&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Web_UI-d96b6b?style=flat-square&logo=streamlit&logoColor=white)
+![Gemini API](https://img.shields.io/badge/Google_Gemini-GenAI_SDK-5b9bd5?style=flat-square&logo=googlegemini&logoColor=white)
 
-The application provides an interactive chatbot through both a command-line interface (CLI) and a graphical web interface. It supports conversational context, AI-generated explanations, conversation summarization, token estimation and error handling.
+**CE StudyMate** is a domain-specific AI study assistant built with **Python 3.11**, **Streamlit**, and the **Google GenAI SDK (`google-genai`)**. Designed for Computer Engineering students preparing for university exams, it explains technical concepts, generates practice questions, evaluates answers, and summarizes study sessions through both a web interface and a CLI.
 
-**Live Demo:** [Launch CE StudyMate](https://cestudymate.streamlit.app)
+🌐 **Live Demo:** [Launch CE StudyMate](https://cestudymate.streamlit.app)
 
-## Features
+---
 
-- **AI-Powered Learning:** Explains Computer Engineering concepts in simple language.
-- **Concept Explanation:** Uses reusable prompt templates to explain technical topics.
-- **Practice Questions:** Generates topic-based questions at different difficulty levels.
-- **Answer Evaluation:** Provides feedback on student answers.
-- **Conversation History:** Maintains recent conversation context.
-- **Streaming Responses:** Supports streaming AI responses through the CLI/backend.
-- **Interactive Web Interface:** Provides a graphical study environment built with Streamlit.
-- **Light Theme UI:** Features an off-white and light-grey interface with a three-column layout.
-- **Subject Selection:** Allows students to select subjects such as DBMS, Operating Systems, Computer Networks and Java.
-- **Conversation Summarization:** Generates AI-powered summaries of previous discussions.
-- **Token Estimation:** Estimates conversation token usage.
-- **Automatic Error Handling:** Handles API failures with retry logic and exponential backoff.
-- **Interactive CLI:** Provides commands for managing chatbot interactions.
+## ✨ Features
 
-## Technology Stack
+- **Concept Explanations & Prompt Templates:** Explains core Computer Engineering subjects (DBMS, Operating Systems, Computer Networks, Java) using structured prompt templates.
+- **Practice Questions & Answer Evaluation:** Generates topic-based questions across difficulty levels and provides feedback on student responses.
+- **Dual Interface (Streamlit Web UI & CLI):** Includes a light-themed three-column Streamlit workspace (`app.py`) and a streaming command-line chatbot (`main.py`).
+- **Context-Aware Memory & Summarization:** Maintains conversation history across follow-up questions and generates AI summaries of study sessions.
+- **Token Usage Estimation:** Tracks message count and estimates token consumption in real time.
+- **Resilient API Handling:** Validates API keys and inputs while handling transient API failures with retry logic and exponential backoff.
+
+---
+
+## 🛠️ Tech Stack
 
 | Technology | Purpose |
-|---|---|
-| Python 3.11 | Core programming language |
-| Google Gemini API | AI-powered responses |
-| Google GenAI SDK (`google-genai`) | Gemini API integration |
-| Streamlit | Graphical web interface |
-| python-dotenv | Environment variable management |
+| :--- | :--- |
+| **Python 3.11** | Core application logic, CLI, and test suite |
+| **Google GenAI SDK (`google-genai`)** | Gemini API integration and response streaming |
+| **Streamlit** | Graphical web interface |
+| **python-dotenv** | Environment variable management |
 
-## Project Structure
+---
+
+## 📂 Project Structure
 
 ```text
 CE-StudyMate/
-│
-├── app.py
-├── main.py
-├── chatbot.py
-├── prompts.py
-├── config.py
-├── conversation.py
-│
-├── test_chatbot.py
-├── test_conversation.py
-├── test_prompts.py
-├── test_tokens.py
-├── test_functional.py
-│
-├── .env.example
-├── .gitignore
-├── requirements.txt
-└── README.md
+├── app.py                  # Streamlit web application
+├── main.py                 # Interactive CLI entry point
+├── chatbot.py              # Gemini API client, streaming & retry logic
+├── prompts.py              # System prompts & reusable templates
+├── config.py               # Environment & API key loader
+├── conversation.py         # In-memory history & token estimation
+├── test_*.py               # Unit and functional test suite
+├── .env.example            # Environment variable template
+├── .gitignore              # Excludes .env, venv, and cache files
+├── requirements.txt        # Python dependencies
+└── README.md               # Project documentation
 ```
 
-## Installation and Setup
+---
 
-### 1. Clone the repository
+## 💻 Local Setup
 
+### 1. Clone & Create Virtual Environment
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone [https://github.com/Preya14/CE-StudyMate.git](https://github.com/Preya14/CE-StudyMate.git)
 cd CE-StudyMate
-```
-
-### 2. Create a virtual environment
-
-```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+Activate the virtual environment:
+* **Windows (PowerShell):** `.\venv\Scripts\Activate.ps1`
+* **macOS / Linux:** `source venv/bin/activate`
 
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-### 3. Install dependencies
-
+### 2. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure the Gemini API
-
-Obtain an API key from [Google AI Studio](https://aistudio.google.com/apikey).
-
-Create a `.env` file in the project root:
-
+### 3. Configure Environment Variables
+Create a `.env` file in the project root (refer to `.env.example`) with your [Google AI Studio](https://aistudio.google.com/) API key:
 ```env
 GEMINI_API_KEY=your_actual_api_key
 GEMINI_MODEL=your_available_gemini_model
 ```
 
-Replace the model placeholder with a model available to your API key.
+---
 
-**Important:** Never upload your actual `.env` file or expose your Gemini API key on GitHub.
+## 🚀 Usage
 
-### 5. Run the application
+### Web Interface (Streamlit)
+```bash
+python -m streamlit run app.py
+```
+* **Workspace:** Choose a subject (*DBMS, Operating Systems, Computer Networks, Java*).
+* **Learning Space:** Ask questions and explore suggested topics.
+* **Study Insights & Tools:** View message count, estimated tokens, and generate conversation summaries.
 
-CE StudyMate supports two ways of interacting with the chatbot.
-
-**Option A: Command-Line Interface**
-
+### Command-Line Interface (CLI)
 ```bash
 python main.py
 ```
 
-**Option B: Streamlit Web Interface**
-
-```bash
-python -m streamlit run app.py
-```
-
-The Streamlit application opens in your default browser.
-
-## Web Interface
-
-The Streamlit frontend provides a simple and organized study environment.
-
-Main interface components:
-
-- **Workspace:** Select the Computer Engineering subject you want to study.
-- **Learning Space:** Interact with the AI chatbot and explore suggested topics.
-- **Study Insights:** View message count and estimated token usage.
-- **Study Tools:** Generate summaries of previous conversations.
-- **Study Tips:** Display learning suggestions.
-
-## Available CLI Commands
-
 | Command | Description |
-|---|---|
-| `/help` | Display available commands |
+| :--- | :--- |
+| `/help` | Show available commands |
 | `/clear` | Clear conversation history |
-| `/summary` | Display message count, estimated token usage and AI-generated conversation summary |
+| `/summary` | View message stats, token estimate, and AI summary |
 | `/quit` | Exit the chatbot |
 
-## Example Usage
+---
 
-```text
-CE STUDYMATE
-
-You: Explain DBMS in simple language.
-
-CE StudyMate:
-A Database Management System (DBMS) is software
-used to store, manage, and retrieve data efficiently.
-
-You: Explain its advantages.
-
-CE StudyMate:
-[Context-aware explanation of DBMS advantages]
-
-You: /summary
-
-[Conversation statistics and AI-generated summary]
-```
-
-## Testing
-
-The project includes individual test scripts for different components.
+## 🧪 Testing
 
 ```bash
 python test_prompts.py
 python test_conversation.py
-python test_chatbot.py
 python test_tokens.py
 python test_functional.py
+python test_chatbot.py      # Requires a valid GEMINI_API_KEY
 ```
-
-The functional tests verify prompt generation, conversation storage, message trimming and clearing history.
-
-The chatbot test requires a valid Gemini API connection.
-
-## Error Handling
-
-The application includes:
-
-- API key validation.
-- Empty input validation.
-- Retry handling for temporary API failures.
-- Exponential backoff between retry attempts.
-- Error messages for unsuccessful API requests.
-
-## Limitations
-
-- Requires an active internet connection.
-- Requires a valid Gemini API key.
-- Token usage is estimated rather than measured exactly.
-- Conversation history is maintained in memory and is not persisted after application exit.
-- API availability and usage limits depend on the selected Gemini model and account.
-
-## Future Improvements
-
-- Add support for PDF notes and document-based question answering.
-- Implement persistent conversation storage.
-- Add subject-wise learning modes.
-- Introduce quizzes with performance tracking.
-
-## Learning Outcomes
-
-Through this project, I explored:
-
-- Integrating a generative AI API into a Python application.
-- Designing reusable system prompts and prompt templates.
-- Managing conversational context.
-- Implementing streaming responses.
-- Handling API errors and retries.
-- Estimating token usage and managing API costs.
-- Building an interactive command-line application.
-- Developing a graphical interface using Streamlit.
-- Integrating a backend chatbot with a web-based frontend.
 
 ---
 
-**Project:** CE StudyMate  
-**Category:** Artificial Intelligence / Python Application Development  
-**API:** Google Gemini API  
-**Frontend:** Streamlit  
-**Language:** Python 3.11
+## 🗺️ Future Improvements
+
+- **PDF & Notes Q&A:** Upload syllabus PDFs or lecture notes for document-grounded study sessions.
+- **Persistent Sessions:** Save and reload past study conversations across restarts.
+- **Interactive Quiz Mode:** Timed subject-wise quizzes with score tracking.
+
+---
+
+## 👩‍💻 Author
+
+**Preya Gajjar**  
+[GitHub](https://github.com/Preya14) • [LinkedIn](https://www.linkedin.com/in/preya-gajjar-56733b327/)
